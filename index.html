@@ -25,14 +25,15 @@ body{margin:0;background:var(--gr);font:15px/1.35 Arial,Helvetica,sans-serif;col
 .box{margin:10px 14px 0;border:6px solid #68bd40;border-radius:26px;padding:12px 18px 18px}
 .box h3{margin:0 0 14px;text-align:center;font-size:20px}
 .tot{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px}
-.tot b{background:#0c6ba7;color:#fff;font-size:22px;padding:8px 20px;border-radius:12px}
+.tot b{background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,.28) 50%,rgba(255,255,255,0) 50%,rgba(255,255,255,0) 100%),linear-gradient(180deg,#2a93d1 0%,#0c6ba7 100%);color:#fff;font-size:22px;padding:8px 22px;border-radius:999px;border:4px solid #d3d6d9;box-shadow:0 4px 7px rgba(0,0,0,.3);text-shadow:0 1px 1px rgba(0,0,0,.3)}
 .box hr{border:0;border-top:3px solid #68bd40;margin:14px 0 12px}
 .bd{font-size:14px}.it{margin:10px 0 14px;display:flex;justify-content:space-between;gap:10px}.il{flex:1;min-width:0}.ir{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.ir b{white-space:nowrap}#copy .ir img{width:auto;max-width:96px;max-height:80px;display:block;border-radius:3px}
 .it ul{list-style:none;margin:0;padding:0 0 0 20px}
 .in{padding:18px 14px 26px}
 input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;border-radius:3px;background:#fff;color:#111}
-.btn{border:0;border-radius:10px;font-weight:800;font-size:17px;padding:10px 16px;cursor:pointer;background:var(--bl);color:#fff}
-.btn.red{background:var(--rd);color:#fff}.btn.wht{background:#fff;color:var(--bl)}
+.btn{--c1:#2a93d1;--c2:#0c6ba7;border:0;border-radius:999px;font-weight:800;font-size:17px;padding:10px 20px;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--c1),var(--c2));margin:4px;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),0 4px 7px rgba(0,0,0,.3),inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.2)}
+.btn:active{transform:translateY(1px);box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),inset 0 3px 6px rgba(0,0,0,.35)}
+.btn.red{--c1:#f4676b;--c2:#e8353b}.btn.wht{--c1:#ffffff;--c2:#e2e5e8;color:var(--bl);text-shadow:none}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px 0;flex-wrap:wrap}
 .ttl{font-weight:800;font-size:20px}.ttl input{width:76px;font-weight:800;text-align:center}
 #gu{color:var(--bl);font-weight:700}
@@ -42,11 +43,11 @@ input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;borde
 .sg{padding:8px 10px;cursor:pointer}.sg small{display:block;color:#555}
 #zh{grid-column:1/-1;font-size:12px}
 .item{margin:14px 0 18px}.r1{display:flex;align-items:center;gap:8px}.nm{flex:1;min-width:0}
-.x{width:26px;height:26px;border:0;background:var(--bl);color:#fff;font-weight:800;border-radius:4px;cursor:pointer}
-.pr{color:#111;font-weight:800;min-width:92px;text-align:right}
+.x{width:28px;height:28px;border:0;color:#fff;font-weight:800;border-radius:50%;cursor:pointer;margin:3px;background:linear-gradient(180deg,#2a93d1,#0c6ba7);text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 0 0 2px rgba(0,0,0,.2),0 0 0 3px rgba(255,255,255,.4),0 3px 5px rgba(0,0,0,.3),inset 0 2px 1px rgba(255,255,255,.5),inset 0 -2px 2px rgba(0,0,0,.2)}
+.pr{color:#fff;font-weight:800;min-width:92px;text-align:right}
 .r2{display:flex;gap:12px;margin:8px 0 0 34px}
 .r2 label,.r3 label{display:flex;align-items:center;gap:6px}.r2 label{flex:1;justify-content:flex-end}.r2 input,.r2 select{width:84px;text-align:right}.r2 select{text-align-last:right}
-.drop{border:2px dashed #fff;border-radius:10px;padding:16px;text-align:center;cursor:pointer;font-size:14px;margin-top:2px}.drop.on{background:rgba(255,255,255,.25)}.prev{display:flex;align-items:center;gap:12px;margin-top:8px}.prev img{max-width:120px;max-height:90px;background:#fff;border-radius:4px}
+.drop{width:160px;height:160px;border:2px dashed #fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;cursor:pointer;font-size:13px;margin-top:2px;position:relative;overflow:hidden;background:rgba(255,255,255,.12)}.drop.on{background:rgba(255,255,255,.3)}.drop.has{border-style:solid}.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .li{display:flex;align-items:center;gap:8px;margin:10px 0}.ln{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btn.sm{font-size:14px;padding:6px 12px}.ed{padding:18px 14px 26px}
 .ed input,.ed select,.ed textarea{text-align:left}.ed select{text-align-last:left}
 .r3{margin:8px 0 0 34px}.r3 label{align-items:flex-start}.r3 textarea,.r3 input{flex:1;min-width:0}
@@ -80,7 +81,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;borde
 <div class="r2" style="margin-left:0"><label>Width:<input id="e_w" inputmode="decimal"></label><label>Height:<input id="e_h" inputmode="decimal"></label></div>
 <div class="r2" style="margin-left:0"><label>Cost per sq. inch:<input id="e_rate" inputmode="decimal"></label></div>
 <div class="cg"><label class="f" style="margin-top:10px">Material<textarea id="e_mat" rows="3" style="width:100%;margin-top:2px"></textarea></label></div>
-<div class="cg"><div class="f" style="margin-top:10px;font-size:13px">Thumbnail (optional)</div><div class="f"><div class="drop" id="e_drop">Drag an image here, or tap to choose one</div></div><div class="f prev" id="e_prev" hidden><img id="e_img" alt=""><button class="btn sm red" id="e_rm">REMOVE</button></div></div>
+<div class="cg"><div class="f" style="margin-top:10px;font-size:13px">Thumbnail (optional)</div><div class="f"><div class="drop" id="e_drop"><span id="e_ph">Drag an image here, or tap to choose</span><img id="e_img" alt="" hidden></div></div><div class="f"><button class="btn sm red" id="e_rm" hidden>REMOVE</button></div></div>
 <input type="file" id="e_file" accept="image/*" hidden>
 <div class="row" style="margin-top:18px"><button class="btn red" id="e_clr">CLEAR</button><button class="btn wht" id="e_done">DONE</button></div></div></div>
 <div class="mod" id="mod" hidden><div class="mb"><p>ALL INFORMATIONS INPUTED WILL BE DELETED</p><div class="row"><button class="btn wht" id="mn">CANCEL</button><button class="btn red" id="my">DELETE</button></div></div></div>
@@ -185,7 +186,7 @@ function f2(v){return num(v).toFixed(2);}
 function thumbFrom(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=300,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.88));};im.onerror=()=>res('');im.src=fr.result;};fr.onerror=()=>res('');fr.readAsDataURL(file);});}
 function smallImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{for(const M of [200,160,120,90,64])for(const q of [0.8,0.6,0.45]){const r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<30000){res(u);return;}}res('');};im.onerror=()=>res('');im.src=src;});}
 async function setImg(file){if(cur<0||!file||file.type.indexOf('image/')!==0)return;items[cur].img=await thumbFrom(file);showImg();update();}
-function showImg(){const s=cur>=0?(items[cur].img||''):'';$('e_prev').hidden=!s;if(s)$('e_img').src=s;else $('e_img').removeAttribute('src');}
+function showImg(){const s=cur>=0?(items[cur].img||''):'';$('e_img').hidden=!s;$('e_ph').hidden=!!s;$('e_rm').hidden=!s;$('e_drop').classList.toggle('has',!!s);if(s)$('e_img').src=s;else $('e_img').removeAttribute('src');}
 $('e_drop').onclick=()=>$('e_file').click();
 $('e_file').onchange=()=>{setImg($('e_file').files[0]);$('e_file').value='';};
 ['dragenter','dragover'].forEach(t=>$('e_drop').addEventListener(t,ev=>{ev.preventDefault();$('e_drop').classList.add('on');}));
