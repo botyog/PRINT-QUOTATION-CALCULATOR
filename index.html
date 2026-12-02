@@ -34,6 +34,17 @@ input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;borde
 .btn{--c1:#2a93d1;--c2:#0c6ba7;border:0;border-radius:999px;font-weight:800;font-size:17px;padding:10px 20px;cursor:pointer;color:#fff;background:linear-gradient(180deg,var(--c1),var(--c2));margin:4px;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),0 4px 7px rgba(0,0,0,.3),inset 0 2px 1px rgba(255,255,255,.55),inset 0 -2px 3px rgba(0,0,0,.2)}
 .btn:active{transform:translateY(1px);box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),inset 0 3px 6px rgba(0,0,0,.35)}
 .btn.red{--c1:#f4676b;--c2:#e8353b}.btn.wht{--c1:#ffffff;--c2:#e2e5e8;color:var(--bl);text-shadow:none}
+#allb,#allr{box-shadow:none!important;text-shadow:none;border-radius:10px;transform:none!important}
+#allb.red,#allr.red{background:#e8353b;color:#fff}
+#allb.wht,#allr.wht{background:#fff;color:var(--bl)}
+#rate,#gu{border:0;border-radius:999px;color:#222;font-weight:800;margin:4px;text-align:center;box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),0 4px 7px rgba(0,0,0,.3),inset 0 2px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.15)}
+#rate{background:linear-gradient(180deg,#fff,#dfe2e5);padding:9px 14px;color:var(--bl)}
+.cg input,.ed input,.ed select,.ed textarea{border-radius:16px;padding:7px 12px}
+.ed input,.ed select,.ed textarea,.ed .drop{background:linear-gradient(180deg,#fff,#dfe2e5);color:#222;box-shadow:0 0 0 3px rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.4),0 4px 7px rgba(0,0,0,.3),inset 0 2px 1px rgba(255,255,255,.9),inset 0 -2px 3px rgba(0,0,0,.15)}
+.ed input,.ed select,.ed textarea{margin:4px}
+.ed .cg input{width:calc(100% - 8px)}
+.ed .drop{border:0;border-radius:16px;color:#555;margin:4px}.ed .drop.on{background:linear-gradient(180deg,#eaf6e2,#c8dcbf)}
+#gu{-webkit-appearance:none;appearance:none;cursor:pointer;color:var(--bl);text-align-last:center;padding:9px 32px 9px 18px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%230c6ba7' stroke-width='2'/></svg>") no-repeat right 14px center,linear-gradient(180deg,#fff,#dfe2e5)}
 .row{display:flex;gap:10px;justify-content:center;align-items:center;margin:10px 0;flex-wrap:wrap}
 .ttl{font-weight:800;font-size:20px}.ttl input{width:76px;font-weight:800;text-align:center}
 #gu{color:var(--bl);font-weight:700}
@@ -72,7 +83,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;borde
 <div class="row" style="justify-content:flex-start;margin-top:18px"><button class="btn" id="add">ADD ITEM</button></div>
 <div class="lb">ITEMS:</div><div id="items"></div>
 <div class="row" style="margin-top:30px"><button class="btn" id="sx">SAVE EXCEL</button><button class="btn" id="lx">LOAD EXCEL</button><input type="file" id="fx" accept=".xlsx,.xls" hidden></div>
-<div class="row"><button class="btn wht" id="sj">SAVE JPEG</button><button class="btn wht" id="sp">SAVE PDF</button><button class="btn red" id="clr">CLEAR</button></div>
+<div class="row"><button class="btn wht" id="sj">SAVE JPEG</button><button class="btn wht" id="sp">SAVE PDF</button><button class="btn wht" id="sh">SHARE</button><button class="btn red" id="clr">CLEAR</button></div>
 <div id="msg"></div></div>
 <div class="ed" id="edit" hidden>
 <div class="lb" id="et">ITEM</div>
@@ -80,7 +91,7 @@ input,select,textarea{font:inherit;font-size:16px;padding:4px 6px;border:0;borde
 <div class="r2" style="margin-left:0"><label>Unit:<select id="e_unit"><option value="inch">Inch</option><option value="cm">CM</option><option value="mm">MM</option></select></label><label>Pieces:<input id="e_qty" inputmode="numeric"></label></div>
 <div class="r2" style="margin-left:0"><label>Width:<input id="e_w" inputmode="decimal"></label><label>Height:<input id="e_h" inputmode="decimal"></label></div>
 <div class="r2" style="margin-left:0"><label>Cost per sq. inch:<input id="e_rate" inputmode="decimal"></label></div>
-<div class="cg"><label class="f" style="margin-top:10px">Material<textarea id="e_mat" rows="3" style="width:100%;margin-top:2px"></textarea></label></div>
+<div class="cg"><label class="f" style="margin-top:10px">Material<textarea id="e_mat" rows="3" style="width:calc(100% - 8px)"></textarea></label></div>
 <div class="cg"><div class="f" style="margin-top:10px;font-size:13px">Thumbnail (optional)</div><div class="f"><div class="drop" id="e_drop"><span id="e_ph">Drag an image here, or tap to choose</span><img id="e_img" alt="" hidden></div></div><div class="f"><button class="btn sm red" id="e_rm" hidden>REMOVE</button></div></div>
 <input type="file" id="e_file" accept="image/*" hidden>
 <div class="row" style="margin-top:18px"><button class="btn red" id="e_clr">CLEAR</button><button class="btn wht" id="e_done">DONE</button></div></div></div>
@@ -115,7 +126,7 @@ function update(){
   $('bd').innerHTML=html;$('tot').textContent=money(total);$('tl').textContent=(items.length===1&&num(items[0].qty)===1)?'Cost Per Label:':'Total Print Cost Quotation:';document.querySelector('.tot').hidden=items.length>1&&items.every(it=>num(it.qty)===1);
   const ad=[$('st').value.trim(),loc&&loc.city,loc&&[loc.prov,loc.zip].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('ci').innerHTML=`<div class="d">${date}</div>`+[['Client',$('cl').value],['Address',ad],['Contact Person',$('cp').value],['Contact No.',$('ctc').value],['Barangay',$('brgy').value]].filter(r=>r[1].trim()).map(r=>`<div>${r[0]}: ${esc(r[1].trim().toUpperCase())}</div>`).join('');
-  const ov=items.some(it=>it.unit&&it.unit!==G);$('allb').className='btn '+(ov?'wht':'red');$('gu').value=ov?'':G;const rv=items.some(it=>it.rate!=null);$('allr').className='btn '+(rv?'wht':'red');if(document.activeElement!==$('rate'))$('rate').value=rv?'VARIED':f2(GR);
+  const ov=items.some(it=>it.unit&&it.unit!==G);$('allb').className='btn '+(ov?'wht':'red');$('gu').value=ov?'':G;const rv=items.some(it=>it.rate!=null);$('allr').className='btn '+(rv?'wht':'red');if(document.activeElement!==$('rate'))$('rate').value=rv?'VARIED':f2(GR);sched();
 }
 function setAll(){items.forEach(it=>it.unit=null);renderItems();update();}
 $('gu').onchange=()=>{G=$('gu').value;setAll();};
@@ -134,7 +145,7 @@ async function save(name,data){try{if(!(window.claude&&claude.use)){const a=docu
   await d.save({filename:name,data});msg('Saved '+name);}catch(e){msg(e&&e.code==='declined'?'Save cancelled.':'Could not save: '+((e&&e.message)||e));}}
 const fname=ext=>'Quotation-'+(($('cl').value.trim()||'client').replace(/[^\w-]+/g,'-'))+'.'+ext;
 async function shot(){if(!window.html2canvas)throw new Error('Image tool did not load. Check your connection.');
-  const c=$('copy').cloneNode(true);Object.assign(c.style,{position:'fixed',left:'-10000px',top:'0',width:'480px'});
+  const c=$('copy').cloneNode(true);c.hidden=false;Object.assign(c.style,{position:'fixed',left:'-10000px',top:'0',width:'480px'});
   document.body.appendChild(c);try{return await html2canvas(c,{scale:2,backgroundColor:'#ffffff'});}finally{c.remove();}}
 $('sj').onclick=async()=>{try{msg('Preparing image...');const cv=await shot();const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95));await save(fname('jpg'),b);}catch(e){msg(e.message);}};
 $('sp').onclick=async()=>{try{msg('Preparing PDF...');const cv=await shot();if(!window.jspdf)throw new Error('PDF tool did not load. Check your connection.');
@@ -183,6 +194,17 @@ $('e_done').onclick=closeEdit;
 $('e_clr').onclick=()=>ask(()=>{if(cur<0)return;Object.assign(items[cur],blank());openEdit(cur);update();});
 $('items').addEventListener('click',ev=>{if(ev.target.dataset.a==='edit')openEdit(+ev.target.closest('.item').dataset.i);});
 function f2(v){return num(v).toFixed(2);}
+let shBlob=null,shTimer=null,shVer=0;
+async function prep(){const v=shVer;try{const cv=await shot();const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.95));if(v===shVer)shBlob=b;}catch(e){if(v===shVer)shBlob=null;}}
+function sched(){shVer++;shBlob=null;clearTimeout(shTimer);if(items.length)shTimer=setTimeout(prep,900);}
+$('sh').onclick=async()=>{try{
+  if(!navigator.share){msg('Sharing is not supported in this browser. Use SAVE JPEG, then share the file from your gallery.');return;}
+  if(!shBlob){msg('Preparing image...');clearTimeout(shTimer);await prep();}
+  if(!shBlob)throw new Error('Could not prepare the image.');
+  const file=new File([shBlob],fname('jpg'),{type:'image/jpeg'});
+  if(navigator.canShare&&!navigator.canShare({files:[file]})){msg('This browser cannot share image files. Use SAVE JPEG instead.');return;}
+  await navigator.share({files:[file],title:'Quotation'});msg('Shared.');
+}catch(e){msg(e&&e.name==='AbortError'?'Share cancelled.':'Could not open sharing: '+((e&&e.message)||e)+' Try SAVE JPEG instead.');}};
 function thumbFrom(file){return new Promise(res=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const M=300,r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.88));};im.onerror=()=>res('');im.src=fr.result;};fr.onerror=()=>res('');fr.readAsDataURL(file);});}
 function smallImg(src){return new Promise(res=>{const im=new Image();im.onload=()=>{for(const M of [200,160,120,90,64])for(const q of [0.8,0.6,0.45]){const r=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*r));c.height=Math.max(1,Math.round(im.height*r));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',q);if(u.length<30000){res(u);return;}}res('');};im.onerror=()=>res('');im.src=src;});}
 async function setImg(file){if(cur<0||!file||file.type.indexOf('image/')!==0)return;items[cur].img=await thumbFrom(file);showImg();update();}
